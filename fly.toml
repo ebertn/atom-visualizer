@@ -1,0 +1,23 @@
+# fly.toml app configuration file generated for atom-visualizer on 2025-04-25T22:05:33-07:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'atom-visualizer'
+primary_region = 'sjc'
+
+[build]
+
+# Add http_service for public access
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = true # Can be false if needed
+  auto_start_machines = true
+  min_machines_running = 0 # Can be 1+ for production
+  processes = ["app"]
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
