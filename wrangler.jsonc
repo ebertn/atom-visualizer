@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "atom-visualizer",
+  "compatibility_date": "2026-10-01",
+  // Assets-only Worker. It is reached through the nickebert-co Worker's
+  // service binding at nickebert.co/atom-visualizer/, which strips that prefix.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false
+}
